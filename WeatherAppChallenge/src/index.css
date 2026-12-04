@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,500;0,600;0,700;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap");
+@import "tailwindcss";
+
+@theme static{
+  --font-dm: "DM Sans", sans-serif;
+  --font-grotesque: "Bricolage Grotesque", serif; 
+  --color-card-bg: #202236;
+  --color-light-card-bg: #282A3F;
+  --color-accent: #2C51CF;
+}
+
+body {
+  background-color: #000625;
+  color: white;
+  font-family: var(--font-grotesque);
+  font-weight: 700;
+}
