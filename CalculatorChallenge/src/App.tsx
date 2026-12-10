@@ -4,7 +4,7 @@ import Numpad from './components/Numpad';
 import Output from './components/Output';
 
 function App() {
-  const [result, setResult] = useState(0);
+  const [result, setResult] = useState("");
 
   return (
     <div className="w-full h-screen bg-very-dark-desaturated-blue text-white md:text-xl font-bold flex justify-center items-center font-league-spartan">
@@ -14,6 +14,7 @@ function App() {
         <Output result={result} />
         <Numpad setResult={setResult} />
       </main>
+      <p className="text-xs text-light-grayish-orange-keys font-medium">* this calculator does not honor operator precedence.</p>
     </div>
     </div>
   )
