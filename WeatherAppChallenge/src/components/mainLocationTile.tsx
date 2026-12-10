@@ -1,15 +1,19 @@
+import { weatherIcons, type CurrentWeather } from "../structure";
+import Overcast from '../assets/weatherIcons/icon-overcast.webp';
+
 export default function MainLocationTile({
   locationTitle,
   currentData,
 }: {
   locationTitle: string;
-  currentData: any; //todo
+  currentData: CurrentWeather | null;
 }) {
+  const weatherInfo = (currentData && weatherIcons[currentData.weather_code]) ?? { icon: Overcast, name: "overcast" };
   return (
-    <section className="min-h-64 col-span-4 row-span-2 md:bg-[url('/public/bg-today-large.svg')] bg-no-repeat bg-contain flex justify-between items-center p-6 rounded-xl">
-      <span>
-        <h2 className="text-2xl">{locationTitle}</h2>
-        <p>
+    <section className="md:bg-[url('/public/bg-today-large.svg')] bg-[url('/public/bg-today-small.svg')] bg-no-repeat bg-cover bg-center flex flex-col md:flex-row justify-between items-center p-6 rounded-xl md:row-span-2">
+      <span className="space-y-4">
+        <h2 className="text-3xl font-bold text-center md:text-start">{locationTitle}</h2>
+        <p className="font-thin text-lg md:text-start text-center">
           {new Date().toLocaleDateString("en-US", {
             weekday: "long",
             year: "numeric",
@@ -18,12 +22,12 @@ export default function MainLocationTile({
           })}
         </p>
       </span>
-      <span>
+      <span className="w-full md:w-auto">
         {currentData && (
-          <div className="flex justify-around items-center space-x-4">
-            <p>icon</p>
-            <p>
-              {currentData.temperature_2m} {currentData.temperature_unit}
+          <div className="flex md:justify-around justify-between items-center md:space-x-12 md:w-auto w-full">
+            <img className="max-h-20" src={weatherInfo.icon} alt={`icon for ${weatherInfo.name}`} />
+            <p className="md:text-8xl text-7xl italic font-bold">
+              {Math.round(currentData.temperature_2m)}{currentData.temperature_unit.split('')[0]}
             </p>
           </div>
         )}

@@ -1,8 +1,4 @@
-export type HourlyWeather = {
-  hour: string;
-  temperature: string;
-  unit: string;
-};
+import { weatherIcons, type HourlyWeather } from "../structure";
 
 export default function HourlyTile({
   hourlyData,
@@ -16,16 +12,23 @@ export default function HourlyTile({
   }
 
   return (
-    <section className="col-span-2 row-span-5 bg-card-bg flex flex-col justify-between rounded-xl p-4 items-center">
-      <h3 className="self-start">Hourly forecast</h3>
+    <section className="bg-card-bg flex flex-col justify-between rounded-xl p-4 space-y-4 col-start-2 row-start-2 row-end-7 h-full min-w-64">
+      <h3 className="self-start py-4">Hourly forecast</h3>
       {hourlyData.map((data: HourlyWeather) => (
         <div
           key={data.hour}
-          className="w-full py-4 rounded-xl flex justify-between items-center bg-light-card-bg p-6"
+          className="w-full rounded-xl flex justify-between items-center bg-light-card-bg p-1 pl-2 pr-4 border-1 border-card-border"
         >
-          <p>{formatTime(data.hour)}</p>
-          <p>
-            {data.temperature} {data.unit}
+          <div className="flex justiy-start items-center">
+            <img
+              className="max-h-10"
+              src={weatherIcons[data.weather_code].icon}
+              alt={`icon for ${weatherIcons[data.weather_code].name}`}
+            />
+            <p>{formatTime(data.hour)}</p>
+          </div>
+          <p className="text-xs">
+            {Math.round(data.temperature)} {data.unit.split("")[0]}
           </p>
         </div>
       ))}

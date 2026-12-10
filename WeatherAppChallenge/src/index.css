@@ -4,15 +4,15 @@
 
 @theme static{
   --font-dm: "DM Sans", sans-serif;
+  --font-display--font-weight: 300, 500, 600, 700;
   --font-grotesque: "Bricolage Grotesque", serif; 
   --color-card-bg: #202236;
   --color-light-card-bg: #282A3F;
+  --color-card-border: #393b50;
   --color-accent: #2C51CF;
 }
 
 body {
   background-color: #000625;
   color: white;
-  font-family: var(--font-grotesque);
-  font-weight: 700;
 }
