@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import url('https://googleapis.com/css2?family=Ubuntu:wght@400,500,700');
+
+@theme {
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --font-sans: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --font-dispaly--font-weight: 400, 500, 700;
+  --color-accent: hsl(206, 94%, 87%);
+  --color-bg: hsl(206, 94%, 87%);
+  --color-main: hsl(213, 96%, 18%);
+  --color-neutral: hsl(231, 11%, 63%);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: white;
+}
