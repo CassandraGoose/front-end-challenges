@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://googleapis.com/css2?family=Ubuntu:wght@400,500,700');
+@import "tailwindcss";
 
 @theme {
   --font-ubuntu: "Ubuntu", sans-serif;
